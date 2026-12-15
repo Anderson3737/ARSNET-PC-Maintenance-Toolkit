@@ -494,7 +494,7 @@ if (-not $NoDesktopShortcut) {
 }
 [void]$defs.Add(@{ Path = (Join-Path $smDir 'ARSNET PC Maintenance Toolkit.lnk'); Target = "$dest\START-ARSNET.bat"; Args = ''; Work = $dest; Desc = $script:ProductName })
 [void]$defs.Add(@{ Path = (Join-Path $smDir 'ARSNET (Administrador).lnk'); Target = "$dest\START-ARSNET-ADMIN.bat"; Args = ''; Work = $dest; Desc = 'ARSNET como administrador (pide UAC)' })
-[void]$defs.Add(@{ Path = (Join-Path $smDir 'Guía de uso.lnk'); Target = (Join-Path $env:SystemRoot 'notepad.exe'); Args = "`"$dest\README.md`""; Work = $dest; Desc = 'Guía de uso y solución de problemas de ARSNET' })
+[void]$defs.Add(@{ Path = (Join-Path $smDir 'Guía de uso.lnk'); Target = (Join-Path $env:SystemRoot 'notepad.exe'); Args = "`"$dest\GUIA-DE-USO.md`""; Work = $dest; Desc = 'Guía de uso de ARSNET para personas sin conocimientos técnicos' })
 [void]$defs.Add(@{ Path = (Join-Path $smDir 'Desinstalar ARSNET.lnk'); Target = $psExe; Args = $uninstArgs; Work = $env:USERPROFILE; Desc = 'Desinstala ARSNET (conserva data\ y config.json)' })
 try {
     foreach ($d in $defs) {

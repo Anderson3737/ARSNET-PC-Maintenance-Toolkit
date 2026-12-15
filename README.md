@@ -1,14 +1,14 @@
 # ARSNET PC Maintenance Toolkit
 
 Consola local para mantener, diagnosticar y reparar Windows 10 y 11. Está hecha en PowerShell 5.1 y HTML, sin
-dependencias, y funciona desde un USB sin instalar nada. Versión actual: **2.0.0**.
+dependencias, y funciona desde un USB sin instalar nada. Versión actual: **2.0.1**.
 
 ## Carpetas
 
 | Carpeta | Contenido |
 |---|---|
-| [`toolkit/`](toolkit/) | El programa, tal como va dentro del ZIP. Empieza por [`toolkit/README.md`](toolkit/README.md) |
-| [`docs/`](docs/) | [Guía de uso](docs/Guia_de_uso.md) para personas sin conocimientos técnicos, [resumen maestro v2.0](docs/Resumen_Maestro_v2.0.md) y la especificación original |
+| [`toolkit/`](toolkit/) | El programa, tal como va dentro del ZIP: la [guía de uso](toolkit/GUIA-DE-USO.md) para personas sin conocimientos técnicos y el [manual técnico](toolkit/README.md) |
+| [`docs/`](docs/) | [Resumen maestro v2.0](docs/Resumen_Maestro_v2.0.md) y la especificación original |
 | [`build/`](build/) | `Build-Release.ps1` (pruebas, manifiesto, ZIP y SHA256), `Normalize-Files.ps1` y `New-Icon.ps1` |
 | [`tests/`](tests/) | Pruebas automáticas (`Run-Tests.ps1`) |
 | [`dist/`](dist/) | El ZIP de cada versión entregada y `SHA256SUMS.txt` |

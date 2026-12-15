@@ -1,6 +1,6 @@
 # Pruebas de ARSNET PC Maintenance Toolkit
 
-Versión de este documento: **2.0.0**
+Versión de este documento: **2.0.1**
 
 ARSNET solo marca algo como correcto si se ejecutó y su resultado se pudo interpretar. Este documento aplica el mismo
 criterio al propio toolkit: qué está probado, dónde y cómo, y qué falta.
@@ -26,7 +26,8 @@ Pruebas del instalador:
 - Rechaza sin copiar nada: la copia de desarrollo sin `MANIFEST.json`, un paquete alterado, la raíz de una unidad, la
   carpeta de Windows, una carpeta de red, la carpeta del propio paquete y una carpeta con otros archivos.
 - En la instalación comprueba la copia verificada con el manifiesto, `install.json`, los 6 accesos directos (destino e
-  icono), la entrada en Aplicaciones y la auditoría. También que no queda la marca de descarga.
+  icono, y que *Guía de uso* abre `GUIA-DE-USO.md`), la entrada en Aplicaciones y la auditoría. También que no
+  queda la marca de descarga.
 - No actualiza ni desinstala si ARSNET está abierto desde esa carpeta.
 - La actualización conserva `data\`, `config.json` y `tools\` y borra los archivos que el paquete nuevo ya no trae.
 - La desinstalación se lanza desde la propia copia instalada y conserva datos y configuración. Reinstalar los
@@ -36,8 +37,8 @@ Pruebas del instalador:
 con carpetas simuladas o comprobando sus bloqueos. Lo mismo vale para las reparaciones: en las pruebas automáticas
 solo se verifican sus intérpretes y bloqueos.
 
-Resultado de la versión 2.0.0: **576 pruebas correctas, 0 fallidas** (2026-12-14). Además se comprobó de punta a
-punta: el ZIP se extrajo e instaló en una carpeta temporal, ARSNET se abrió desde la copia instalada (*Modo*:
+Resultado de la versión 2.0.1: **577 pruebas correctas, 0 fallidas** (2026-12-15). En la 2.0.0 (576 pruebas,
+2026-12-14) también se comprobó de punta a punta: el ZIP se extrajo e instaló en una carpeta temporal, ARSNET se abrió desde la copia instalada (*Modo*:
 "Instalado en este PC", integridad verificada) y desde la copia portable (*Modo*: "Portable"), y después se
 desinstaló conservando `data\` y `config.json`.
 

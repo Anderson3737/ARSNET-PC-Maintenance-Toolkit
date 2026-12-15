@@ -44,7 +44,9 @@ try {
     $fakeTool = Join-Path $instSrc 'tools\FakeTool\fake.exe'
     New-Item -ItemType Directory -Path (Split-Path -Parent $fakeTool) -Force | Out-Null
     [IO.File]::WriteAllText($fakeTool, 'herramienta simulada')
-    [void](New-ArsManifest $instSrc 'ARSNET_PC_Maintenance_Toolkit' '2.0.0' '2026-12-14')
+    # Versión fija del paquete de prueba: así las pruebas no dependen de la versión real de toolkit\VERSION.
+    [IO.File]::WriteAllText((Join-Path $instSrc 'VERSION'), '1.0.0-test')
+    [void](New-ArsManifest $instSrc 'ARSNET_PC_Maintenance_Toolkit' '1.0.0-test' '2026-12-14')
     Assert-True ((Test-ArsManifest $instSrc).status -eq 'OK') 'Paquete de prueba con MANIFEST.json válido'
     Assert-True (-not (Test-ArsPackageFile 'tools/FakeTool/fake.exe') -and -not (Test-ArsPackageFile 'install.json') -and -not (Test-ArsPackageFile 'data/x.json') -and (Test-ArsPackageFile 'tools/tools.json')) 'Manifiesto: fuera quedan data\, install.json y herramientas de terceros'
     # Marca de descarga (Mark of the Web) en un archivo del paquete: la copia instalada no debe conservarla.
@@ -85,7 +87,7 @@ try {
     $chk = Test-ArsManifest $instDest
     Assert-True ($chk.status -eq 'OK') 'Instalación: la copia valida su MANIFEST.json' $chk.message
     $info = Read-ArsJsonFile (Join-Path $instDest 'install.json')
-    Assert-True ($info -and $info.version -eq '2.0.0' -and @($info.shortcuts).Count -eq 6 -and $info.uninstallKey -eq $instKey) 'Instalación: install.json con versión, 6 accesos directos y la clave de Aplicaciones'
+    Assert-True ($info -and $info.version -eq '1.0.0-test' -and @($info.shortcuts).Count -eq 6 -and $info.uninstallKey -eq $instKey) 'Instalación: install.json con versión, 6 accesos directos y la clave de Aplicaciones'
     Assert-True (Test-Path -LiteralPath (Join-Path $instDest 'config.json')) 'Instalación: config.json copiado'
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $instDest 'tools\FakeTool\fake.exe'))) 'Instalación: sin -IncludeTools no copia herramientas de terceros'
     $motw = Get-Item -LiteralPath (Join-Path $instDest 'START-ARSNET.bat') -Stream 'Zone.Identifier' -ErrorAction SilentlyContinue
@@ -97,9 +99,12 @@ try {
     Assert-True ($lnk.TargetPath -eq (Join-Path $instDest 'START-ARSNET-ADMIN.bat')) 'Acceso de administrador: START-ARSNET-ADMIN.bat (UAC)'
     $lnk = $sh.CreateShortcut((Join-Path $instSm 'ARSNET\Desinstalar ARSNET.lnk'))
     Assert-True ($lnk.Arguments -match '-Uninstall' -and $lnk.Arguments.Contains($instDest)) 'Menú Inicio: acceso Desinstalar ARSNET'
+    $lnk = $sh.CreateShortcut((Join-Path $instSm ([string]::Concat('ARSNET\Gu', [char]0xED, 'a de uso.lnk'))))
+    $guide = Join-Path $instDest 'GUIA-DE-USO.md'
+    Assert-True ($lnk.Arguments.Contains($guide) -and (Test-Path -LiteralPath $guide)) 'Menú Inicio: Guía de uso abre GUIA-DE-USO.md, copiada con el paquete' $lnk.Arguments
     Assert-True (@(Get-ChildItem -LiteralPath (Join-Path $instSm 'ARSNET') -Filter '*.lnk').Count -eq 4) 'Menú Inicio: 4 accesos (normal, administrador, guía y desinstalar)'
     $k = Get-ItemProperty -LiteralPath $instKey -ErrorAction SilentlyContinue
-    Assert-True ($k -and $k.DisplayVersion -eq '2.0.0' -and $k.InstallLocation -eq $instDest -and $k.UninstallString -match '-Uninstall' -and $k.NoModify -eq 1 -and $k.EstimatedSize -gt 0) 'Configuración > Aplicaciones: entrada en HKCU con versión, carpeta y desinstalador'
+    Assert-True ($k -and $k.DisplayVersion -eq '1.0.0-test' -and $k.InstallLocation -eq $instDest -and $k.UninstallString -match '-Uninstall' -and $k.NoModify -eq 1 -and $k.EstimatedSize -gt 0) 'Configuración > Aplicaciones: entrada en HKCU con versión, carpeta y desinstalador'
     Assert-True ((Get-InstallTestAudit) -match '"install\.new"') 'Instalación: queda en la auditoría (data\audit)'
 
     # ------------------------------------------------------------ ARSNET abierto desde la carpeta instalada
@@ -134,9 +139,9 @@ try {
     $before = $info.installedAt
 
     $r = Invoke-InstallTest $instScript (@('-Destination', $instDest, '-IncludeTools') + $instCommon)
-    Assert-True ($r.Code -eq 0) 'Actualización 2.0.0 → 9.9.9-test (0)' $r.Out
+    Assert-True ($r.Code -eq 0) 'Actualización 1.0.0-test → 9.9.9-test (0)' $r.Out
     $info = Read-ArsJsonFile (Join-Path $instDest 'install.json')
-    Assert-True ($info.version -eq '9.9.9-test' -and $info.previousVersion -eq '2.0.0' -and $info.installedAt -eq $before -and $info.updatedAt) 'Actualización: install.json con versión anterior y fecha de instalación original'
+    Assert-True ($info.version -eq '9.9.9-test' -and $info.previousVersion -eq '1.0.0-test' -and $info.installedAt -eq $before -and $info.updatedAt) 'Actualización: install.json con versión anterior y fecha de instalación original'
     Assert-True ((Test-Path -LiteralPath $sesFile) -and (Read-ArsJsonFile $cfgPath).company.name -eq 'Mi Empresa de Prueba') 'Actualización: conserva data\ y config.json del técnico'
     Assert-True (-not (Test-Path -LiteralPath (Join-Path $instDest 'lib\Obsoleto.ps1'))) 'Actualización: borra los archivos que el paquete nuevo ya no trae'
     Assert-True ((Test-Path -LiteralPath $userTool) -and (Test-Path -LiteralPath (Join-Path $instDest 'tools\FakeTool\fake.exe'))) 'Actualización: conserva las herramientas de tools\ y copia las del USB con -IncludeTools'

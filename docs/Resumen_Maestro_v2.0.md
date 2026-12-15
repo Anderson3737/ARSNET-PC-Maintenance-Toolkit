@@ -6,7 +6,8 @@ maestro de la v1.0 como punto de partida para continuar el proyecto en otro chat
 Los dos se conservan sin cambios como especificación de partida.
 
 - **Nombre:** ARSNET PC Maintenance Toolkit
-- **Versión:** 2.0.0. Paquete `ARSNET_PC_Maintenance_Toolkit_v2.0.0.zip`, con su SHA256 en `SHA256SUMS.txt`.
+- **Versión:** 2.0.1. Paquete `ARSNET_PC_Maintenance_Toolkit_v2.0.1.zip`, con su SHA256 en `SHA256SUMS.txt`.
+  La 2.0.1 solo añade la guía de uso (`GUIA-DE-USO.md`) a la 2.0.0.
 - **Objetivo:** mantenimiento preventivo, diagnóstico, limpieza, reparación y optimización de Windows 10/11, en el
   laboratorio propio y en equipos de clientes.
 - **Idioma:** español, con los términos técnicos de Windows en inglés.
@@ -116,6 +117,7 @@ Las 15 reglas obligatorias de la especificación se cumplen y están detalladas 
 | 4 | 2.0.0-beta | Equipos e historial con gráficas, problemas repetidos, Safe Cleanup, herramientas externas verificadas, temperaturas, recomendaciones, perfiles, exportar/importar |
 | 4 | 2.0.0-beta.2 | Tema Grafito · Magenta |
 | 5 | **2.0.0** | Instalador opcional, build reproducible, `TESTING.md` y documentación final |
+| — | **2.0.1** | `GUIA-DE-USO.md`, guía para personas sin conocimientos técnicos, dentro del paquete y en el menú Inicio |
 
 ## 9. Limitaciones conocidas y próximos pasos
 

@@ -1,9 +1,12 @@
 # Guía de uso de ARSNET PC Maintenance Toolkit
 
-**Para personas sin conocimientos técnicos.** Versión 2.0.0.
+**Para personas sin conocimientos técnicos.** Versión 2.0.1.
 
 Esta guía explica qué hace ARSNET, cómo abrirlo y cómo usar cada pantalla, con palabras sencillas. Las palabras
 técnicas aparecen en inglés porque así las muestra Windows; al final tienes un **diccionario** con su significado.
+
+La tienes en la carpeta de ARSNET (`GUIA-DE-USO.md`) y, si lo instalaste, en *menú Inicio → ARSNET → Guía de uso*.
+El `README.md` de la misma carpeta es el manual técnico completo.
 
 ---
 

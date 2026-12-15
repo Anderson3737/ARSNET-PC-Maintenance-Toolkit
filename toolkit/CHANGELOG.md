@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0.1 — Guía de uso (2026-12-15)
+
+### Añadido
+- `GUIA-DE-USO.md`: guía de ARSNET para personas sin conocimientos técnicos. Explica cada pantalla, un mantenimiento
+  completo paso a paso, el reporte, el instalador, la seguridad y los problemas frecuentes, e incluye un diccionario
+  de términos técnicos.
+
+### Cambiado
+- El acceso *menú Inicio → ARSNET → Guía de uso* abre `GUIA-DE-USO.md` en lugar del manual técnico (`README.md`).
+- `README.md` remite a la guía al principio y la incluye en la estructura de carpetas.
+- Nueva prueba del instalador: el acceso *Guía de uso* abre la guía copiada con el paquete.
+
 ## 2.0.0 — Fase 5: distribución (2026-12-14)
 
 ### Añadido

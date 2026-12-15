@@ -4,7 +4,9 @@ Consola local de **mantenimiento, diagnóstico y reparación de Windows 10/11** 
 Es portable: se copia a un USB y se ejecuta con doble clic. **No necesita instalarse** ni Python, .NET adicional
 o conexión a Internet. Si lo usas a diario en tu propio PC, tiene un instalador opcional (sección 2).
 
-> Versión de esta guía: **2.0.0**
+> Versión de esta guía: **2.0.1**
+>
+> ¿No eres técnico? Empieza por **`GUIA-DE-USO.md`**, en esta misma carpeta: explica ARSNET con palabras sencillas.
 
 ---
 
@@ -66,7 +68,7 @@ nada. El instalador es para **tu propio PC**, si quieres abrir ARSNET desde el E
    - comprueba el SHA256 de cada archivo con `MANIFEST.json` y no instala un paquete alterado;
    - copia ARSNET a **`%LOCALAPPDATA%\ARSNET`** y verifica la copia;
    - crea los accesos **ARSNET** y **ARSNET (Administrador)** en el Escritorio y en *Menú Inicio → ARSNET*, junto con
-     *Guía de uso* y *Desinstalar ARSNET*;
+     *Guía de uso* (abre `GUIA-DE-USO.md`) y *Desinstalar ARSNET*;
    - añade ARSNET a **Configuración → Aplicaciones** (una clave en el registro del usuario, HKCU);
    - lo anota en la auditoría (`data\audit`).
 
@@ -770,7 +772,8 @@ ARSNET_PC_Maintenance_Toolkit\
 ├── arsnet.ps1                Servidor local y comprobaciones de arranque
 ├── config.json               Configuración editable
 ├── VERSION / MANIFEST.json   Versión y hashes SHA256 del paquete
-├── README.md / CHANGELOG.md  Guía de uso y cambios por versión
+├── GUIA-DE-USO.md            Guía para personas sin conocimientos técnicos
+├── README.md / CHANGELOG.md  Manual técnico y cambios por versión
 ├── SECURITY.md / TESTING.md  Diseño de seguridad y matriz de pruebas
 ├── install.json              Solo en la copia instalada: versión, fecha y accesos directos creados
 ├── lib\                      Servidor HTTP, seguridad, acciones (allowlist), jobs, auditoría, métricas,
