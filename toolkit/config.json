@@ -1,0 +1,17 @@
+﻿{
+  "_comentario": "Configuración de ARSNET. Edita con cuidado: debe seguir siendo JSON válido.",
+  "port": 8765,
+  "portRangeEnd": 8775,
+  "openBrowser": true,
+  "readOnlyMode": false,
+  "maxParallelReads": 4,
+  "technicianDefault": "",
+  "company": {
+    "name": "ARSNET",
+    "slogan": "Soporte técnico y mantenimiento de equipos",
+    "phone": "",
+    "email": "",
+    "website": "",
+    "address": ""
+  }
+}

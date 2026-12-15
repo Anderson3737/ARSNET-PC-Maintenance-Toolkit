@@ -1,0 +1,3 @@
+# Guardar todos los archivos byte a byte, sin convertir finales de línea:
+# los .bat necesitan CRLF y el build reproducible necesita los mismos bytes en cualquier copia.
+* -text

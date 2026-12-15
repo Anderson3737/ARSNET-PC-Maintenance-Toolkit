@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="arsnet-token" content="{{ARSNET_TOKEN}}">
+  <meta name="arsnet-version" content="{{ARSNET_VERSION}}">
+  <title>ARSNET PC Maintenance Toolkit</title>
+  <link rel="icon" href="/static/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/dashboard" title="ARSNET PC Maintenance Toolkit"><img src="/static/img/logo-grafito.svg" alt="ARSNET PC Maintenance Toolkit"></a>
+      <nav id="nav" aria-label="Módulos"></nav>
+      <div class="sidebar-foot">
+        <div id="sidebarComputer" class="muted small"></div>
+        <div id="sidebarVersion" class="muted small"></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="viewTitle">ARSNET</h1>
+          <p id="viewSubtitle" class="muted"></p>
+        </div>
+        <div class="topbar-actions">
+          <a id="sessionChip" class="pill session hidden" href="#/session"></a>
+          <button id="adminPill" class="pill" type="button"></button>
+          <button id="activityBtn" class="btn ghost" type="button">Actividad <span id="runningCount" class="count hidden">0</span></button>
+        </div>
+      </header>
+      <div id="banners"></div>
+      <section id="view" class="view" tabindex="-1"></section>
+    </main>
+  </div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Actividad en curso</h2>
+      <button id="drawerClose" class="btn ghost small" type="button">Cerrar</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+  <div id="modalRoot"></div>
+  <div id="toastRoot" class="toasts" aria-live="polite"></div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/ui.js"></script>
+  <script src="/static/js/views.js"></script>
+  <script src="/static/js/session.js"></script>
+  <script src="/static/js/repair.js"></script>
+  <script src="/static/js/diag.js"></script>
+  <script src="/static/js/maint.js"></script>
+  <script src="/static/js/history.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

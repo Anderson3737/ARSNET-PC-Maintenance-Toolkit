@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muestra de estilo · ARSNET 2.0</title>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #050506; color: #e8e8ea; font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+
+/* ---------------------------------------------------------------- Barra de la muestra (fuera de la app) */
+.demo-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+  padding: 10px 18px; background: rgba(12, 12, 15, .94); border-bottom: 1px solid #26262c; backdrop-filter: blur(8px); }
+.demo-bar h1 { margin: 0 6px 0 0; font-size: 14px; font-weight: 600; }
+.demo-group { display: flex; align-items: center; gap: 8px; }
+.demo-label { font-size: 11px; color: #8b8b96; text-transform: uppercase; letter-spacing: .08em; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; background: #18181d; border: 1px solid #2a2a31; border-radius: 999px; }
+.seg button { border: 0; background: transparent; color: #b4b4bd; font: inherit; font-size: 12.5px; padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+.seg button:hover { color: #fff; }
+.seg button[aria-pressed="true"] { background: #f1f1f4; color: #0b0b0d; font-weight: 600; }
+.seg button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 1px; }
+.seg-sep { width: 1px; margin: 4px 4px; background: #34343c; }
+.demo-note { flex-basis: 100%; margin: 0; font-size: 12.5px; color: #b9b9c2; }
+.demo-note b { color: #fff; font-weight: 600; }
+
+/* ---------------------------------------------------------------- Temas */
+.app {
+  --font: "Segoe UI", system-ui, sans-serif; --font-display: "Segoe UI", system-ui, sans-serif;
+  --pass: #22c55e; --warn: #f59e0b; --fail: #ef4444; --info: #60a5fa; --admin: #e879f9; --na: #8b93a7;
+  --glass: none; --shadow: none; --btn-glow: none; --tex: none;
+  --nav-icon: var(--accent); --step-ink: var(--accent); --step-bg: var(--accent-soft); --sel: var(--accent); --logo-dot: var(--logo-a);
+}
+
+/* Actual (v2.0.0-beta) */
+.app[data-theme="actual"] {
+  --bg: #0a0f1c; --app-bg: #0a0f1c; --side-bg: #0d1426; --panel: #111a2e; --panel-solid: #111a2e; --panel-2: #15203a;
+  --border: #1f2b47; --border-2: #2a3a5e; --text: #e6edf7; --muted: #8a9abb; --dim: #6f7f9f;
+  --accent: #22d3ee; --btn-bg: linear-gradient(135deg, #22d3ee, #3b82f6); --btn-ink: #04141a; --accent-soft: rgba(34, 211, 238, .12);
+  --nav-active: rgba(34, 211, 238, .10); --nav-active-ink: #e6edf7; --nav-bar: #22d3ee;
+  --s1: #22d3ee; --s2: #a78bfa; --s3: #f59e0b; --admin: #a78bfa;
+  --grid: #1c2742; --axis: #2a3a5e;
+  --radius: 10px; --radius-sm: 8px; --btn-radius: 8px; --logo-a: #22d3ee; --logo-b: #3b82f6;
+}
+/* Grafito · Magenta: los botones, radios y badges de hoy sobre negro grafito, con detalles en magenta */
+.app:is([data-theme="magenta"], [data-theme="cristal"]) {
+  --bg: #0b0b0c; --app-bg: radial-gradient(1100px 520px at 72% -14%, rgba(255, 255, 255, .07), transparent 62%), #0b0b0c;
+  --side-bg: #101011; --panel: #161617; --panel-solid: #161617; --panel-2: #1d1d1f;
+  --border: #26262a; --border-2: #36363c; --text: #ececef; --muted: #9d9da6; --dim: #85858f;
+  --accent: #22d3ee; --btn-bg: linear-gradient(135deg, #22d3ee, #3b82f6); --btn-ink: #04141a; --accent-soft: rgba(34, 211, 238, .12);
+  --magenta: #ec4aa8; --magenta-soft: rgba(236, 74, 168, .14);
+  --nav-active: rgba(255, 255, 255, .05); --nav-active-ink: #ffffff; --nav-bar: var(--magenta); --nav-icon: var(--magenta);
+  --step-ink: var(--magenta); --step-bg: var(--magenta-soft); --sel: var(--magenta); --logo-dot: var(--magenta);
+  --s1: #0ea5c6; --s2: #e24d8b; --s3: #d28e05; --admin: #a78bfa;
+  --grid: rgba(255, 255, 255, .06); --axis: rgba(255, 255, 255, .14);
+  --radius: 10px; --radius-sm: 8px; --btn-radius: 8px; --logo-a: #22d3ee; --logo-b: #3b82f6;
+}
+/* Cristal · Magenta: lo mismo con material de cristal (inspirado en el de Apple) */
+.app[data-theme="cristal"] {
+  --app-bg:
+    radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    radial-gradient(560px 460px at 6% 18%, rgba(34, 211, 238, .20), transparent 70%),
+    radial-gradient(680px 520px at 96% 2%, rgba(236, 74, 168, .24), transparent 70%),
+    radial-gradient(760px 560px at 55% 108%, rgba(59, 130, 246, .16), transparent 70%),
+    #08080a;
+  --side-bg: rgba(20, 20, 24, .42); --panel: rgba(22, 22, 26, .56); --panel-solid: #19171b; --panel-2: rgba(255, 255, 255, .05);
+  --border: rgba(255, 255, 255, .08); --border-2: rgba(255, 255, 255, .16);
+  --glass: blur(18px) saturate(160%);
+  --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  --radius: 20px; --radius-sm: 12px; --btn-radius: 10px;
+}
+/* Grafito (imagen 1) */
+.app[data-theme^="grafito"] {
+  --bg: #09090a;
+  --app-bg: radial-gradient(1100px 520px at 72% -14%, rgba(255, 255, 255, .11), transparent 62%), radial-gradient(700px 420px at 0% 0%, rgba(255, 255, 255, .04), transparent 70%), #09090a;
+  --side-bg: rgba(14, 14, 15, .85); --panel: linear-gradient(180deg, #1b1b1d, #151516); --panel-solid: #161617; --panel-2: #1e1e20;
+  --border: rgba(255, 255, 255, .07); --border-2: rgba(255, 255, 255, .13); --text: #f4f4f5; --muted: #a3a3ab; --dim: #8a8a94;
+  --nav-active: #232326; --nav-active-ink: #ffffff; --nav-bar: transparent;
+  --grid: rgba(255, 255, 255, .06); --axis: rgba(255, 255, 255, .14);
+  --radius: 18px; --radius-sm: 12px; --btn-radius: 999px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .05) inset, 0 12px 30px rgba(0, 0, 0, .35);
+  --tex: radial-gradient(rgba(255, 255, 255, .10) 1px, transparent 1.3px);
+}
+.app[data-theme="grafito-cian"] {
+  --accent: #22d3ee; --btn-bg: #22d3ee; --btn-ink: #04141a; --accent-soft: rgba(34, 211, 238, .12);
+  --s1: #0ea5c6; --s2: #e24d8b; --s3: #d28e05; --logo-a: #22d3ee; --logo-b: #3b82f6;
+}
+.app[data-theme="grafito-naranja"] {
+  --accent: #ff7a45; --btn-bg: linear-gradient(180deg, #e2531a, #cc430c); --btn-ink: #ffffff; --accent-soft: rgba(255, 106, 43, .13);
+  --btn-glow: 0 6px 22px rgba(230, 80, 20, .35);
+  --s1: #e8601c; --s2: #338ced; --s3: #00a888; --logo-a: #ff7a45; --logo-b: #d9480f;
+}
+/* Medianoche (imagen 2) */
+.app[data-theme^="medianoche"] {
+  --bg: #06070f;
+  --app-bg: radial-gradient(900px 620px at 88% -6%, var(--glow-1), transparent 62%), radial-gradient(760px 520px at -6% 104%, var(--glow-2), transparent 62%), #06070f;
+  --side-bg: rgba(18, 19, 32, .55); --panel: rgba(22, 23, 38, .62); --panel-solid: #141522; --panel-2: rgba(32, 33, 54, .72);
+  --border: rgba(255, 255, 255, .08); --border-2: rgba(255, 255, 255, .15); --text: #eef0ff; --muted: #a6a9c6; --dim: #81849f;
+  --nav-active: rgba(255, 255, 255, .07); --nav-active-ink: #ffffff; --nav-bar: transparent;
+  --grid: rgba(255, 255, 255, .06); --axis: rgba(255, 255, 255, .14);
+  --radius: 26px; --radius-sm: 18px; --btn-radius: 999px;
+  --glass: blur(18px) saturate(140%);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 20px 40px rgba(0, 0, 0, .35);
+}
+.app[data-theme="medianoche-cian"] {
+  --accent: #22d3ee; --btn-bg: #22d3ee; --btn-ink: #04141a; --accent-soft: rgba(34, 211, 238, .12);
+  --btn-glow: 0 0 22px rgba(34, 211, 238, .30); --glow-1: rgba(34, 140, 238, .20); --glow-2: rgba(34, 211, 238, .08);
+  --s1: #0ea5c6; --s2: #e24d8b; --s3: #d28e05; --logo-a: #22d3ee; --logo-b: #3b82f6;
+}
+.app[data-theme="medianoche-violeta"] {
+  --accent: #a493ff; --btn-bg: linear-gradient(135deg, #7c5cff, #6d4aff); --btn-ink: #ffffff; --accent-soft: rgba(124, 92, 255, .16);
+  --btn-glow: 0 0 26px rgba(109, 74, 255, .55); --glow-1: rgba(109, 74, 255, .24); --glow-2: rgba(164, 147, 255, .07);
+  --s1: #8f7cf5; --s2: #00a888; --s3: #e76624; --logo-a: #a493ff; --logo-b: #6d4aff;
+}
+
+/* ---------------------------------------------------------------- Estructura de la app */
+.app { position: relative; display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: calc(100vh - var(--bar-h, 92px));
+  background: var(--app-bg); color: var(--text); font-family: var(--font); font-size: 14px; overflow: clip; isolation: isolate; }
+.orbits { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; display: none; }
+.app[data-theme^="medianoche"] .orbits { display: block; }
+.orbits ellipse { fill: none; stroke: rgba(255, 255, 255, .09); stroke-width: 1; }
+.orbits circle { fill: rgba(200, 205, 255, .35); }
+
+.side { position: sticky; top: var(--bar-h, 92px); align-self: start; height: calc(100vh - var(--bar-h, 92px)); display: flex; flex-direction: column; gap: 4px;
+  padding: 18px 14px; background: var(--side-bg); border-right: 1px solid var(--border); backdrop-filter: var(--glass); overflow-y: auto;
+  scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
+.app[data-theme^="medianoche"] .side { padding: 18px 10px; margin: 14px 0 14px 14px; height: calc(100vh - var(--bar-h, 92px) - 28px); top: calc(var(--bar-h, 92px) + 14px); border: 1px solid var(--border); border-radius: var(--radius); }
+.logo { display: flex; align-items: center; gap: 10px; padding: 4px 8px 14px; }
+.logo svg { width: 36px; height: 36px; flex: none; }
+.logo .l-name { font-family: var(--font-display); font-weight: 700; font-size: 19px; letter-spacing: .16em; line-height: 1.1; }
+.logo .l-sub { font-size: 8.5px; font-weight: 600; letter-spacing: .15em; color: var(--accent); white-space: nowrap; }
+.nav-group { margin: 12px 10px 4px; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.nav a { display: flex; align-items: center; gap: 11px; padding: 8px 10px; border-radius: var(--radius-sm); color: var(--muted); text-decoration: none; font-size: 13.5px; position: relative; }
+.nav a:hover { color: var(--text); background: rgba(255, 255, 255, .03); }
+.nav a.active { background: var(--nav-active); color: var(--nav-active-ink); font-weight: 600; }
+.app[data-shape="classic"] .nav a.active::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 3px; border-radius: 3px; background: var(--nav-bar); }
+.app[data-theme^="grafito"] .nav a.active { box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 4px 14px rgba(0, 0, 0, .35); }
+.app[data-theme^="medianoche"] .nav a { border-radius: 999px; }
+.app[data-theme^="medianoche"] .nav a.active { border: 1px solid var(--border-2); }
+.nav a.active svg { color: var(--nav-icon); }
+.nav svg, .ico { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.side-foot { margin-top: auto; padding: 12px 10px 0; font-size: 11.5px; color: var(--dim); line-height: 1.6; }
+
+.main { min-width: 0; padding: 0 26px 40px; }
+.app[data-theme^="medianoche"] .main { padding-left: 22px; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0 18px; }
+.top h2 { margin: 0; font-family: var(--font-display); font-size: 22px; font-weight: 600; letter-spacing: -.01em; }
+.top p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.top-right { display: flex; gap: 10px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--panel-2); color: var(--muted); font-size: 12px; backdrop-filter: var(--glass); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); }
+
+/* ---------------------------------------------------------------- Piezas */
+.card { position: relative; background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); backdrop-filter: var(--glass); }
+.card.tex::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background-image: var(--tex); background-size: 6px 6px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 90% at 100% 0%, #000, transparent 75%); mask-image: radial-gradient(ellipse 60% 90% at 100% 0%, #000, transparent 75%); }
+.section-title { margin: 26px 0 12px; font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.grid { display: grid; gap: 14px; }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g-live { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+@media (max-width: 1280px) { .g5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g-live { grid-template-columns: 1fr; } }
+@media (max-width: 980px) { .g5, .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .app { grid-template-columns: 1fr; } .side { display: none; } }
+
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 16px; border-radius: var(--btn-radius); border: 1px solid var(--border-2); background: var(--panel-2);
+  color: var(--text); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover { border-color: var(--muted); }
+.btn.primary { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; font-weight: 600; box-shadow: var(--btn-glow); }
+.btn.warn { background: color-mix(in srgb, var(--warn) 14%, transparent); border-color: color-mix(in srgb, var(--warn) 45%, transparent); color: var(--text); }
+.btn.small { padding: 4px 11px; font-size: 12px; }
+.btn .ico { width: 15px; height: 15px; }
+
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; font: 600 10.5px/1.6 "Cascadia Mono", Consolas, monospace; letter-spacing: .04em;
+  color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); white-space: nowrap; }
+.app[data-shape="round"] .badge { border-radius: 999px; padding: 2px 9px; }
+.badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.app[data-shape="classic"] .badge::before { display: none; }
+.b-pass { --c: var(--pass); } .b-warn { --c: var(--warn); } .b-fail { --c: var(--fail); } .b-info { --c: var(--info); } .b-admin { --c: var(--admin); } .b-na { --c: var(--na); } .b-acc { --c: var(--accent); }
+
+/* Tarjeta del equipo */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.hero h3 { margin: 0; font-family: var(--font-display); font-size: 26px; font-weight: 650; letter-spacing: -.01em; }
+.hero .h-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.hero .h-counts { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.hero .h-actions { display: flex; gap: 10px; align-items: center; }
+
+/* Métricas */
+.metric { display: flex; flex-direction: column; gap: 4px; min-height: 132px; }
+.metric .m-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.metric .m-val { font-family: var(--font-display); font-size: 25px; font-weight: 650; letter-spacing: -.01em; line-height: 1.2; margin-top: 6px; }
+.metric .m-val.sm { font-size: 19px; }
+.metric .m-sub { font-size: 12px; color: var(--muted); }
+.meter { height: 6px; margin-top: auto; border-radius: 3px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+
+/* Gráfica en vivo */
+.chart-wrap { position: relative; }
+.chart-wrap svg { display: block; width: 100%; height: 230px; overflow: visible; }
+.chart-wrap .gl { stroke: var(--grid); stroke-width: 1; }
+.chart-wrap .ax { stroke: var(--axis); stroke-width: 1; }
+.chart-wrap .tk { fill: var(--dim); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.chart-wrap .ln { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ln.s1, .sw.s1 { stroke: var(--s1); } .ln.s2, .sw.s2 { stroke: var(--s2); } .ln.s3, .sw.s3 { stroke: var(--s3); }
+.mk.s1 { fill: var(--s1); } .mk.s2 { fill: var(--s2); } .mk.s3 { fill: var(--s3); }
+.mk { stroke: var(--panel-solid); stroke-width: 2; }
+.chart-wrap .dl { fill: var(--muted); font-size: 11.5px; }
+.chart-wrap .dl tspan.v { fill: var(--text); font-weight: 600; }
+.sw { stroke-width: 3; stroke-linecap: round; }
+.xh { stroke: var(--border-2); stroke-width: 1; }
+.tip { position: absolute; pointer-events: none; min-width: 132px; padding: 8px 10px; border-radius: 10px; background: var(--panel-solid); border: 1px solid var(--border-2);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45); font-size: 12px; display: none; z-index: 3; }
+.tip .t-time { color: var(--dim); font-size: 11px; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.tip .t-row { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.tip .t-row span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.tip .t-row b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); align-items: center; }
+.legend .lg { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+.swatch.s1 { background: var(--s1); } .swatch.s2 { background: var(--s2); } .swatch.s3 { background: var(--s3); }
+details.tbl { margin-top: 10px; font-size: 12px; color: var(--muted); }
+details.tbl summary { cursor: pointer; }
+details.tbl table { margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th { text-align: left; color: var(--dim); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text); font-variant-numeric: tabular-nums; }
+.scroll-y { max-height: 220px; overflow-y: auto; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.card h4 { margin: 0 0 12px; font-family: var(--font-display); font-size: 15px; font-weight: 600; }
+.card h4 small { display: block; font-family: var(--font); font-weight: 400; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 9px; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 24px 1fr; gap: 10px; font-size: 13px; color: var(--muted); }
+.steps li::before { content: counter(s); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--step-ink); background: var(--step-bg); }
+.steps a, .link { color: var(--accent); text-decoration: none; }
+.steps b { color: var(--text); font-weight: 600; }
+
+/* Recomendaciones */
+.recs { display: grid; gap: 10px; }
+.rec { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 14px; border-radius: var(--radius-sm); background: var(--panel-2); border: 1px solid var(--border); border-left: 3px solid var(--c); }
+.rec > .badge { align-self: start; }
+.rec .r-title { font-weight: 600; }
+.rec .r-line { font-size: 12.5px; color: var(--muted); }
+.rec .r-line b { color: var(--dim); font-weight: 600; }
+.rec .r-advice { font-size: 13px; margin-top: 4px; }
+.rec .r-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.rec-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; flex-wrap: wrap; margin-bottom: 12px; }
+.more { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+
+/* Safe Cleanup */
+.note { padding: 11px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--panel-2); font-size: 13px; color: var(--muted); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; backdrop-filter: var(--glass); }
+.note + .note { margin-top: 10px; }
+.note.n-warn { border-color: color-mix(in srgb, var(--warn) 35%, transparent); }
+.step-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.step-head h4 { margin: 0; }
+.clean { display: flex; flex-direction: column; gap: 6px; min-height: 238px; }
+.clean.sel { border-color: color-mix(in srgb, var(--sel) 60%, transparent); box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--sel) 30%, transparent); }
+.clean.off { opacity: .72; }
+.c-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.c-head label { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+.c-head input { width: 17px; height: 17px; accent-color: var(--sel); margin: 0; }
+.c-nums { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; }
+.c-nums .big { font-family: var(--font-display); font-size: 23px; font-weight: 650; line-height: 1.15; }
+.c-nums .small { font-size: 11.5px; color: var(--muted); }
+.c-nums .right { text-align: right; }
+.c-nums .right b { display: block; font-size: 13.5px; color: var(--text); }
+.c-desc { font-size: 12.5px; color: var(--muted); }
+.c-more { margin-top: auto; display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.c-more span::before { content: "▸ "; color: var(--dim); }
+.c-warn { font-size: 12.5px; color: var(--warn); }
+.run { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.run .r-est { font-size: 14px; }
+.run .r-est b { font-family: var(--font-display); font-size: 18px; }
+.fine { font-size: 12px; color: var(--dim); margin-top: 10px; }
+
+.screen[hidden] { display: none; }
+.foot-note { margin: 28px 0 0; font-size: 11.5px; color: var(--dim); }
+.btn:focus-visible, .nav a:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+
+/* ---------------------------------------------------------------- Detalles en magenta (Grafito · Magenta y Cristal) */
+.app:is([data-theme="magenta"], [data-theme="cristal"]) .hero {
+  background: linear-gradient(90deg, var(--accent), var(--magenta)) top / 100% 2px no-repeat, var(--panel); }
+.app:is([data-theme="magenta"], [data-theme="cristal"]) .section-title::before {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 2px; background: var(--magenta); vertical-align: 1px; }
+
+/* ---------------------------------------------------------------- Cristal (inspirado en el material de Apple) */
+.app[data-theme="cristal"] .side { margin: 12px 0 12px 12px; top: calc(var(--bar-h, 92px) + 12px); height: calc(100vh - var(--bar-h, 92px) - 24px);
+  padding: 16px 10px; border: 1px solid rgba(255, 255, 255, .10); border-radius: 24px; backdrop-filter: blur(14px) saturate(170%);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .22), inset -1px -1px 0 rgba(255, 255, 255, .06), 0 16px 40px rgba(0, 0, 0, .40); }
+.app[data-theme="cristal"] .nav a { padding: 7px 10px; }
+.app[data-theme="cristal"] .nav a.active { background: rgba(255, 255, 255, .08); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.app[data-theme="cristal"] .main { padding-left: 20px; }
+.app[data-theme="cristal"] .top { position: sticky; top: calc(var(--bar-h, 92px) + 12px); z-index: 6; margin: 12px 0 18px; padding: 10px 12px 10px 24px;
+  border-radius: 999px; background: rgba(14, 14, 18, .52); border: 1px solid rgba(255, 255, 255, .06); backdrop-filter: blur(8px) saturate(170%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+/* Borde de desplazamiento: lo que sube por detrás de la barra superior se funde con el fondo en lugar de asomar cortado */
+.edge { display: none; }
+.app[data-theme="cristal"] .edge { display: block; position: sticky; top: var(--bar-h, 92px); height: 0; z-index: 5; pointer-events: none; }
+.app[data-theme="cristal"] .edge::after { content: ""; position: absolute; left: -20px; right: -26px; top: 0; height: 104px;
+  background: linear-gradient(to bottom, rgba(8, 8, 10, .94), rgba(8, 8, 10, .72) 45%, rgba(8, 8, 10, 0));
+  backdrop-filter: blur(6px); -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent); mask-image: linear-gradient(to bottom, #000 50%, transparent); }
+.app[data-theme="cristal"] :is(.pill, .btn, .note) { position: relative; }
+.app[data-theme="cristal"] :is(.pill, .btn:not(.primary):not(.warn)) { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .08); backdrop-filter: blur(10px) saturate(160%); }
+.app[data-theme="cristal"] .btn.primary { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), inset 0 -1px 0 rgba(0, 0, 0, .18), 0 6px 18px rgba(34, 170, 238, .30); }
+.app[data-theme="cristal"] .card { border-color: rgba(255, 255, 255, .06); }
+.app[data-theme="cristal"] .rec { background: rgba(255, 255, 255, .035); }
+.app[data-theme="cristal"] .tip { background: rgba(24, 22, 28, .72); backdrop-filter: blur(16px) saturate(170%); border-color: rgba(255, 255, 255, .10); border-radius: 14px; }
+/* Brillo especular en el borde: más claro arriba a la izquierda, como luz sobre vidrio */
+.app[data-theme="cristal"] :is(.top, .card, .pill, .btn, .tip, .note)::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .50), rgba(255, 255, 255, .10) 28%, rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, .06) 78%, rgba(255, 255, 255, .28));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+</style>
+</head>
+<body>
+
+<header class="demo-bar">
+  <h1>Muestra de estilo · ARSNET 2.0</h1>
+  <div class="demo-group"><span class="demo-label">Tema</span>
+    <div class="seg" id="segTheme" role="group" aria-label="Tema">
+      <button type="button" data-v="actual">Actual</button>
+      <button type="button" data-v="magenta">Grafito · Magenta</button>
+      <button type="button" data-v="cristal">Cristal · Magenta</button>
+      <span class="seg-sep" aria-hidden="true"></span>
+      <button type="button" data-v="grafito-cian">Grafito · Cian</button>
+      <button type="button" data-v="grafito-naranja">Grafito · Naranja</button>
+      <button type="button" data-v="medianoche-cian">Medianoche · Cian</button>
+      <button type="button" data-v="medianoche-violeta">Medianoche · Violeta</button>
+    </div>
+  </div>
+  <div class="demo-group"><span class="demo-label">Pantalla</span>
+    <div class="seg" id="segScreen" role="group" aria-label="Pantalla">
+      <button type="button" data-v="dash">Dashboard</button>
+      <button type="button" data-v="clean">Safe Cleanup</button>
+    </div>
+  </div>
+  <p class="demo-note" id="note"></p>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+  <symbol id="i-session" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.5"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-repair" viewBox="0 0 24 24"><path d="M12 3l8 3.5v5.2c0 4.4-3.3 8.1-8 9.3-4.7-1.2-8-4.9-8-9.3V6.5z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24"><path d="M20 4l-7.5 7.5"/><path d="M11 10.5l3 3-1.5 6.5H5.5L4.5 19l1.5-1.5L4 15.5z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.3-.7-.7-2.3z"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/></symbol>
+  <symbol id="i-reg" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M14 17h6M17 14v6"/></symbol>
+  <symbol id="i-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-act" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+  <symbol id="i-audit" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3.5"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6M12 17h.01"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 11a7.5 7.5 0 1 0-2.2 5.3"/><path d="M19.5 4.5V11H13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l11 7-11 7z"/></symbol>
+  <!-- Cristal: refracción en los bordes. El mapa de desplazamiento lo genera el script con el tamaño de cada elemento. -->
+  <filter id="lens-side" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="10" height="10" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" width="10" height="10" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="lens-top" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" x="0" y="0" width="10" height="10" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" width="10" height="10" preserveAspectRatio="none" result="map"/>
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="app" id="app" data-theme="magenta" data-shape="classic">
+  <svg class="orbits" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <ellipse cx="1480" cy="40" rx="760" ry="430" transform="rotate(-18 1480 40)"/>
+    <ellipse cx="-80" cy="980" rx="820" ry="380" transform="rotate(-12 -80 980)"/>
+    <ellipse cx="900" cy="1150" rx="980" ry="320" transform="rotate(8 900 1150)"/>
+    <circle cx="1210" cy="118" r="1.4"/><circle cx="380" cy="70" r="1.1"/><circle cx="1530" cy="620" r="1.3"/><circle cx="640" cy="930" r="1.1"/><circle cx="96" cy="410" r="1.2"/>
+  </svg>
+
+  <aside class="side">
+    <div class="logo">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--logo-a)"/><stop offset="1" style="stop-color:var(--logo-b)"/></linearGradient></defs>
+        <path d="M20 1.5 L36.5 11 L36.5 29 L20 38.5 L3.5 29 L3.5 11 Z" style="fill:var(--panel-solid)" stroke="url(#lg)" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M12.5 29 L20 11.5 L27.5 29 M15.6 22.3 L24.4 22.3" fill="none" style="stroke:var(--text)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="20" cy="11.5" r="2.4" style="fill:var(--logo-dot)"/>
+      </svg>
+      <div><div class="l-name">ARSNET</div><div class="l-sub">PC MAINTENANCE TOOLKIT</div></div>
+    </div>
+    <nav class="nav" aria-label="Módulos">
+      <div class="nav-group">General</div>
+      <a href="#" data-go="dash"><svg><use href="#i-dash"/></svg>Dashboard</a>
+      <a href="#"><svg><use href="#i-session"/></svg>Sesión</a>
+      <a href="#"><svg><use href="#i-repair"/></svg>Repair Center</a>
+      <a href="#" data-go="clean"><svg><use href="#i-broom"/></svg>Safe Cleanup</a>
+      <a href="#"><svg><use href="#i-wrench"/></svg>Herramientas Windows</a>
+      <a href="#"><svg><use href="#i-ext"/></svg>Herramientas externas</a>
+      <div class="nav-group">Diagnóstico</div>
+      <a href="#"><svg><use href="#i-search"/></svg>Diagnóstico</a>
+      <a href="#"><svg><use href="#i-gauge"/></svg>PC lento</a>
+      <a href="#"><svg><use href="#i-reg"/></svg>Registry Maintenance</a>
+      <div class="nav-group">Registro</div>
+      <a href="#"><svg><use href="#i-pc"/></svg>Equipos</a>
+      <a href="#"><svg><use href="#i-hist"/></svg>Historial</a>
+      <a href="#"><svg><use href="#i-act"/></svg>Actividad</a>
+      <a href="#"><svg><use href="#i-audit"/></svg>Auditoría</a>
+      <div class="nav-group">Ayuda</div>
+      <a href="#"><svg><use href="#i-help"/></svg>Ayuda y seguridad</a>
+    </nav>
+    <div class="side-foot">DEMO-PC · DEMO-PC\tecnico<br>v2.0.0-beta · 127.0.0.1:8765</div>
+  </aside>
+
+  <main class="main">
+    <div class="edge" aria-hidden="true"></div>
+    <!-- ============================================================ DASHBOARD -->
+    <section class="screen" data-screen="dash">
+      <div class="top">
+        <div><h2>Dashboard</h2><p>Estado general del equipo y métricas en vivo</p></div>
+        <div class="top-right"><span class="pill"><span class="dot"></span>Usuario estándar</span><button class="btn small" type="button">Actividad</button></div>
+      </div>
+
+      <div class="card tex hero">
+        <div>
+          <h3>DEMO-PC</h3>
+          <div class="h-sub">Micro-Star International Co., Ltd. Summit A16 AI+ A3HMTG · capturado 12:11:55</div>
+          <div class="h-counts"><span class="badge b-warn">1 WARNING</span><span class="badge b-pass">7 PASS</span><span class="badge b-info">1 INFO</span></div>
+        </div>
+        <div class="h-actions">
+          <button class="btn" type="button">Ver detalle</button>
+          <button class="btn primary" type="button"><svg class="ico"><use href="#i-refresh"/></svg>Actualizar snapshot</button>
+        </div>
+      </div>
+
+      <div class="section-title">Métricas</div>
+      <div class="grid g5">
+        <div class="card metric"><div class="m-head">Windows</div><div class="m-val">26H2</div><div class="m-sub">Microsoft Windows 11 Pro · build 26300.10253</div></div>
+        <div class="card metric"><div class="m-head">CPU</div><div class="m-val">8 %</div><div class="m-sub">AMD Ryzen AI 9 365 w/ Radeon 880M · 10C/20T</div><div class="meter"><i style="width:8%"></i></div></div>
+        <div class="card metric"><div class="m-head">RAM</div><div class="m-val">42.4 %</div><div class="m-sub">31.1 GB instalados</div><div class="meter"><i style="width:42.4%"></i></div></div>
+        <div class="card metric"><div class="m-head">Actividad de disco</div><div class="m-val">1 %</div><div class="m-sub">Tiempo activo del disco (todas las unidades)</div><div class="meter"><i style="width:1%"></i></div></div>
+        <div class="card metric tex"><div class="m-head">Disco del sistema</div><div class="m-val">817.2 GB libres</div><div class="m-sub">C: · 87.5 % libre de 933.8 GB</div><div class="meter"><i style="width:12.5%"></i></div></div>
+        <div class="card metric"><div class="m-head">Uptime</div><div class="m-val">1 d 20 h</div><div class="m-sub">Desde 12/12/2026, 15:46:36 · Fast Startup activo</div></div>
+        <div class="card metric"><div class="m-head">Reliability Index <span class="badge b-warn">WARNING</span></div><div class="m-val">6.76 / 10</div><div class="m-sub">Calculado 14/12/2026, 11:00:00</div></div>
+        <div class="card metric"><div class="m-head">Antivirus <span class="badge b-pass">PASS</span></div><div class="m-val sm">Windows Defender</div><div class="m-sub">Definiciones al día</div></div>
+        <div class="card metric"><div class="m-head">Reinicio pendiente <span class="badge b-pass">PASS</span></div><div class="m-val">No</div><div class="m-sub">Windows Update / CBS</div></div>
+        <div class="card metric"><div class="m-head">Startup Items</div><div class="m-val">8</div><div class="m-sub">Run keys + carpeta Startup</div></div>
+      </div>
+
+      <div class="grid g-live" style="margin-top:14px">
+        <div class="card">
+          <h4>Rendimiento en vivo <small>Últimas muestras de este equipo (cada 4 s)</small></h4>
+          <div class="chart-wrap" id="chart"><div class="tip" id="tip"></div></div>
+          <div class="legend" id="legend"></div>
+          <details class="tbl"><summary>Ver como tabla</summary><div class="scroll-y"><table id="chartTable"></table></div></details>
+        </div>
+        <div class="card">
+          <h4>Accesos rápidos</h4>
+          <div class="chips">
+            <button class="btn small" type="button">Task Manager</button><button class="btn small" type="button">Reliability Monitor</button>
+            <button class="btn small" type="button">Event Viewer</button><button class="btn small" type="button">Storage settings</button>
+            <button class="btn small" type="button">Disk Cleanup</button><button class="btn small" type="button">Startup Apps</button>
+            <button class="btn small" type="button">Windows Security</button><button class="btn small" type="button">Windows Update</button>
+          </div>
+          <div class="section-title" style="margin-top:20px">Flujo recomendado</div>
+          <ol class="steps">
+            <li><span><a href="#">Abre una sesión</a> con el ID del equipo y la autorización del cliente: el snapshot Before se toma solo.</span></li>
+            <li><span>Ejecuta el <a href="#">Diagnóstico completo</a> (o <a href="#">PC lento</a> según el síntoma) y sigue la checklist Quick Verification.</span></li>
+            <li><span>En el <a href="#">Repair Center</a>: pre-check, Restore Point, DISM → SFC → reinicio → SFC.</span></li>
+            <li><span>Analiza <a href="#">Safe Cleanup</a> y limpia lo que el cliente autorice.</span></li>
+            <li><span><b>Snapshot After</b>, Final Verification y reporte.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="rec-head">
+          <h4 style="margin:0">Recomendaciones <small>Qué revisar en este equipo · reglas fijas con su evidencia y su umbral</small></h4>
+          <div class="h-counts" style="display:flex;gap:8px"><span class="badge b-warn">2 WARNING</span><span class="badge b-na">1 NOT_TESTED</span><span class="badge b-pass">6 PASS</span></div>
+        </div>
+        <div class="recs">
+          <div class="rec" style="--c:var(--warn)"><span class="badge b-warn">WARNING</span>
+            <div><div class="r-title">Se pueden liberar 10,0 GB</div>
+              <div class="r-line"><b>Evidencia</b> 10,0 GB en archivos temporales de más de 24 h (14/12/2026 12:11)</div>
+              <div class="r-line"><b>Regla</b> WARNING ≥ 5 GB recuperables · INFO ≥ 1 GB</div>
+              <div class="r-advice">Revisa las categorías en Safe Cleanup y limpia las que el cliente autorice.</div>
+              <div class="r-actions"><button class="btn small" type="button" data-go="clean">Ir a Safe Cleanup</button></div></div></div>
+          <div class="rec" style="--c:var(--warn)"><span class="badge b-warn">WARNING</span>
+            <div><div class="r-title">Estabilidad mejorable (Reliability Index)</div>
+              <div class="r-line"><b>Evidencia</b> Reliability Index 6.76 / 10</div>
+              <div class="r-line"><b>Regla</b> FAIL &lt; 4 · WARNING &lt; 7 (sobre 10)</div>
+              <div class="r-advice">Revisa en Reliability Monitor los fallos recientes y ejecuta el Event Log Analyzer.</div>
+              <div class="r-actions"><button class="btn small" type="button">Reliability Monitor</button><button class="btn small" type="button">Event Log Analyzer</button></div></div></div>
+          <div class="rec" style="--c:var(--na)"><span class="badge b-na">NOT_TESTED</span>
+            <div><div class="r-title">Sin diagnósticos recientes</div>
+              <div class="r-line"><b>Evidencia</b> No hay resultados de Diagnóstico en esta ejecución de ARSNET</div>
+              <div class="r-line"><b>Regla</b> Ejecuta el Diagnóstico completo</div>
+              <div class="r-advice">Lanza «Ejecutar todos» en Diagnóstico para evaluar eventos, seguridad, actualizaciones, red y hardware.</div></div></div>
+        </div>
+        <div class="more">▸ 6 comprobaciones correctas</div>
+      </div>
+    </section>
+
+    <!-- ============================================================ SAFE CLEANUP -->
+    <section class="screen" data-screen="clean" hidden>
+      <div class="top">
+        <div><h2>Safe Cleanup</h2><p>Archivos temporales con más de 24 h, por categoría y revisados antes de borrar</p></div>
+        <div class="top-right"><span class="pill"><span class="dot"></span>Usuario estándar</span><button class="btn small" type="button">Actividad</button></div>
+      </div>
+
+      <div class="note">Sin sesión abierta: la limpieza queda en la auditoría pero no en un reporte. <button class="btn small" type="button">Abrir sesión</button></div>
+      <div class="note n-warn">Sin elevar: Windows Temp, la caché de Delivery Optimization y los informes de error de todo el equipo requieren administrador. Tu carpeta Temp, la Papelera, tus informes de error y la caché de miniaturas funcionan igual. <button class="btn small primary" type="button">Reiniciar como administrador</button></div>
+
+      <div class="card tex" style="margin-top:14px">
+        <div class="step-head">
+          <div><h4>1. Analizar</h4>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><span class="badge b-info">INFO</span><span style="color:var(--muted);font-size:13px">Recuperable ahora: <b style="color:var(--text)">10,0 GB</b> en 3 categoría(s) · 2 categoría(s) requieren administrador · 14/12/2026, 12:11:54</span></div>
+          </div>
+          <button class="btn primary" type="button"><svg class="ico"><use href="#i-refresh"/></svg>Volver a analizar</button>
+        </div>
+        <div class="fine">El análisis solo lee: recorre las carpetas temporales de cada categoría, cuenta lo que tiene más de 24 h y lista los elementos más grandes. No borra nada.</div>
+      </div>
+
+      <div class="section-title">2. Elegir categorías y revisar</div>
+      <div class="grid g3" id="cats"></div>
+
+      <div class="section-title">3. Limpiar</div>
+      <div class="card run">
+        <div class="r-est" id="est"></div>
+        <button class="btn warn" type="button" id="runBtn">Limpiar</button>
+        <div class="fine" style="flex-basis:100%;margin-top:0">Pide confirmación. Si hay una sesión abierta, necesita la autorización del cliente. Los archivos en uso se omiten.</div>
+      </div>
+
+      <div class="section-title">Solo informativo (ARSNET no lo borra)</div>
+      <div class="card" style="padding:6px 8px">
+        <table>
+          <thead><tr><th>Carpeta</th><th>Archivos</th><th>Tamaño</th><th>Nota</th></tr></thead>
+          <tbody>
+            <tr><td>Descargas</td><td>16</td><td>8,5 GB</td><td style="color:var(--muted)">Revisa con el cliente: instaladores y archivos antiguos que ya no necesita.</td></tr>
+            <tr><td>Escritorio</td><td>2</td><td>2,4 KB</td><td style="color:var(--muted)">Archivos del cliente: solo informativo.</td></tr>
+            <tr><td>Documentos</td><td>131</td><td>27,5 MB</td><td style="color:var(--muted)">Con OneDrive, el tamaño incluye archivos que pueden estar solo en la nube.</td></tr>
+            <tr><td>Caché de Windows Update</td><td>—</td><td>presente</td><td style="color:var(--muted)">Solo se limpia con Disk Cleanup. Tamaño: requiere administrador.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="foot-note">Datos reales de este equipo (MSI, 14/12/2026): snapshot, recomendaciones, análisis de Safe Cleanup y 29 muestras de rendimiento tomadas entre las 12:13:37 y las 12:15:34. Muestra estática: los botones no ejecutan nada. El reporte HTML/PDF no cambia con el tema: sigue en fondo blanco para imprimir.</p>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const app = document.getElementById('app');
+  const bar = document.querySelector('.demo-bar');
+  new ResizeObserver(() => document.documentElement.style.setProperty('--bar-h', bar.offsetHeight + 'px')).observe(bar);
+  const NOTES = {
+    'actual': '<b>Actual (v2.0.0-beta).</b> Los colores, radios y letra de hoy, para comparar.',
+    'magenta': '<b>Grafito · Magenta.</b> Los botones, radios y badges de hoy sobre negro grafito. Magenta en los detalles: indicador e icono del menú activo, punto del logo, marcas de sección, línea superior de la tarjeta del equipo, números del flujo, selección en Safe Cleanup y la línea de RAM.',
+    'cristal': '<b>Cristal · Magenta.</b> Lo mismo con material de cristal inspirado en el de Apple: barra lateral y barra superior flotantes y translúcidas, brillo en los bordes y tarjetas esmeriladas. En Edge y Chrome los bordes de las dos barras además refractan lo que pasa por debajo: desplaza la página para verlo bajo la barra superior.',
+    'grafito-cian': '<b>Grafito · Cian.</b> Negro grafito con brillo arriba y textura de puntos (imagen 1), tarjetas de 18 px, botones en píldora y cifras grandes. Mantiene el cian de la marca ARSNET.',
+    'grafito-naranja': '<b>Grafito · Naranja.</b> Igual, con el naranja de la imagen 1 en el botón principal, el logo y los enlaces. Ojo: queda cerca de WARNING (ámbar) y FAIL (rojo); los estados se siguen distinguiendo por su etiqueta.',
+    'medianoche-cian': '<b>Medianoche · Cian.</b> Azul noche con arcos finos y tarjetas translúcidas con desenfoque (imagen 2), todo en píldora, radios de 26 px. Mantiene el cian de la marca ARSNET.',
+    'medianoche-violeta': '<b>Medianoche · Violeta.</b> Igual, con el violeta de la imagen 2 y brillo en el botón principal.'
+  };
+  const CLASSIC = ['actual', 'magenta', 'cristal'];
+  const state = { theme: 'magenta', screen: 'dash' };
+  const q = new URLSearchParams(location.search);
+  if (NOTES[q.get('tema')]) state.theme = q.get('tema');
+  if (q.get('pantalla') === 'clean') state.screen = 'clean';
+
+  function setPressed(groupId, v) {
+    document.querySelectorAll('#' + groupId + ' button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  }
+  function apply() {
+    app.dataset.theme = state.theme;
+    app.dataset.shape = CLASSIC.includes(state.theme) ? 'classic' : 'round';
+    setPressed('segTheme', state.theme); setPressed('segScreen', state.screen);
+    document.querySelectorAll('.screen').forEach((s) => { s.hidden = s.dataset.screen !== state.screen; });
+    document.querySelectorAll('.nav a').forEach((a) => a.classList.toggle('active', a.dataset.go === state.screen));
+    document.getElementById('note').innerHTML = NOTES[state.theme] + ' Letra: Segoe UI. Colores de la gráfica comprobados para daltonismo.';
+    if (state.screen === 'dash') drawChart();
+    scheduleLens();
+  }
+
+  // ------------------------------------------------------------ Cristal: refracción en los bordes (solo Edge y Chrome; en otros queda esmerilado)
+  const CHROMIUM = !!(navigator.userAgentData && navigator.userAgentData.brands.some((b) => /Chromium/.test(b.brand)));
+  const LENS = [
+    { sel: '.side', id: 'lens-side', band: 22, scale: 60, rest: 'blur(4px) saturate(170%) brightness(1.04)' },
+    { sel: '.screen:not([hidden]) .top', id: 'lens-top', band: 20, scale: 70, rest: 'blur(3px) saturate(180%)' }
+  ];
+  // Mapa de desplazamiento: neutro en el centro; en una banda junto al borde (con esquinas redondeadas)
+  // empuja hacia dentro, como el canto grueso de un vidrio. R = desplazamiento X, G = desplazamiento Y.
+  function lensMap(w, h, r, band) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d'); const img = ctx.createImageData(w, h); const d = img.data;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const px = x + 0.5, py = y + 0.5;
+        let dist, nx = 0, ny = 0;
+        const inCx = px < r || px > w - r, inCy = py < r || py > h - r;
+        if (inCx && inCy) {
+          const cx = px < r ? r : w - r, cy = py < r ? r : h - r;
+          const vx = px - cx, vy = py - cy, len = Math.hypot(vx, vy) || 1;
+          dist = r - len; nx = -vx / len; ny = -vy / len;
+        } else {
+          const dl = px, dr = w - px, dt = py, db = h - py;
+          dist = Math.min(dl, dr, dt, db);
+          if (dist === dl) nx = 1; else if (dist === dr) nx = -1; else if (dist === dt) ny = 1; else ny = -1;
+        }
+        let m = 0;
+        if (dist >= 0 && dist < band) { const t = 1 - dist / band; m = t * t; }
+        const i = (y * w + x) * 4;
+        d[i] = 128 + nx * m * 127; d[i + 1] = 128 + ny * m * 127; d[i + 2] = 128; d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL();
+  }
+  const lensDone = {};
+  function applyLens() {
+    document.querySelectorAll('.side, .top').forEach((el) => { el.style.backdropFilter = ''; });
+    if (state.theme !== 'cristal' || !CHROMIUM) return;
+    LENS.forEach((L) => {
+      const el = document.querySelector(L.sel); if (!el) return;
+      const w = el.offsetWidth, h = el.offsetHeight; if (w < 8 || h < 8) return;
+      const r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+      const f = document.getElementById(L.id), im = f.querySelector('feImage'), dm = f.querySelector('feDisplacementMap');
+      const key = w + 'x' + h + 'r' + r;
+      if (lensDone[L.id] !== key) {
+        for (const n of [f, im]) { n.setAttribute('width', w); n.setAttribute('height', h); }
+        im.setAttribute('href', lensMap(w, h, r, L.band));
+        dm.setAttribute('scale', L.scale);
+        lensDone[L.id] = key;
+      }
+      el.style.backdropFilter = 'url(#' + L.id + ') ' + L.rest;
+    });
+  }
+  let lensRaf = 0;
+  function scheduleLens() { cancelAnimationFrame(lensRaf); lensRaf = requestAnimationFrame(applyLens); }
+  const lensObs = new ResizeObserver(scheduleLens);
+  document.querySelectorAll('.side, .top').forEach((el) => lensObs.observe(el));
+  function bind(groupId, key) {
+    document.getElementById(groupId).addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      state[key] = b.dataset.v; apply();
+    });
+  }
+  bind('segTheme', 'theme'); bind('segScreen', 'screen');
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]'); if (!g) return;
+    e.preventDefault(); state.screen = g.dataset.go; apply(); window.scrollTo({ top: 0 });
+  });
+
+  // ------------------------------------------------------------ Gráfica en vivo (29 muestras reales: [s, cpu, ram, disco])
+  const T0 = new Date(2026, 11, 14, 12, 13, 37);
+  const DATA = [[0,6,42.9,22],[4,5,42.9,2],[8,7,42.9,1],[13,1,42.9,35],[17,1,42.8,20],[21,2,43,5],[25,2,42.9,1],[29,2,42.9,21],[34,2,42.8,1],[38,1,42.7,1],[42,7,42.7,1],[46,2,42.7,3],[50,1,42.7,3],[55,2,42.5,19],[59,2,42.6,1],[63,2,42.6,4],[67,5,42.8,1],[71,2,42.9,8],[75,3,43.2,19],[80,3,43.2,20],[84,4,43.3,20],[88,1,43.2,1],[92,2,43.1,1],[96,4,43.1,19],[101,1,42.8,36],[105,2,42.9,0],[109,9,42.9,2],[113,2,42.8,1],[117,26,43,18]];
+  const SERIES = [{ k: 1, name: 'CPU', cls: 's1' }, { k: 2, name: 'RAM', cls: 's2' }, { k: 3, name: 'Disco', cls: 's3' }];
+  const NS = 'http://www.w3.org/2000/svg';
+  const fmtT = (s) => new Date(T0.getTime() + s * 1000).toLocaleTimeString('es-ES');
+  const fmtV = (v) => (Math.round(v * 10) / 10).toLocaleString('es-ES') + ' %';
+  function node(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  function drawChart() {
+    const wrap = document.getElementById('chart');
+    const old = wrap.querySelector('svg'); if (old) old.remove();
+    document.getElementById('tip').style.display = 'none';
+    const W = Math.max(320, wrap.clientWidth), H = 230, m = { l: 38, r: 92, t: 12, b: 26 };
+    const pw = W - m.l - m.r, ph = H - m.t - m.b;
+    const tMax = DATA[DATA.length - 1][0];
+    const x = (s) => m.l + (s / tMax) * pw, y = (v) => m.t + ph - (v / 100) * ph;
+    const svg = node('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'CPU, RAM y disco en las últimas muestras' });
+    wrap.insertBefore(svg, wrap.firstChild);
+    [0, 50, 100].forEach((v) => {
+      node('line', { class: v === 0 ? 'ax' : 'gl', x1: m.l, x2: m.l + pw, y1: y(v), y2: y(v) }, svg);
+      const t = node('text', { class: 'tk', x: m.l - 8, y: y(v) + 3.5, 'text-anchor': 'end' }, svg); t.textContent = v + ' %';
+    });
+    for (let s = 0; s <= tMax; s += 30) {
+      const t = node('text', { class: 'tk', x: x(s), y: H - 6, 'text-anchor': s === 0 ? 'start' : 'middle' }, svg); t.textContent = fmtT(s);
+    }
+    SERIES.forEach((se) => {
+      node('path', { class: 'ln ' + se.cls, d: DATA.map((p, i) => (i ? 'L' : 'M') + x(p[0]).toFixed(1) + ' ' + y(p[se.k]).toFixed(1)).join(' ') }, svg);
+    });
+    // Etiquetas directas al final de cada línea, separadas para que no se pisen.
+    const last = DATA[DATA.length - 1];
+    const labels = SERIES.map((se) => ({ se, v: last[se.k], yy: y(last[se.k]) })).sort((a, b) => a.yy - b.yy);
+    for (let i = 1; i < labels.length; i++) if (labels[i].yy - labels[i - 1].yy < 15) labels[i].yy = labels[i - 1].yy + 15;
+    labels.forEach((l) => {
+      node('circle', { class: 'mk ' + l.se.cls, cx: x(last[0]), cy: y(l.v), r: 4 }, svg);
+      const t = node('text', { class: 'dl', x: x(last[0]) + 10, y: l.yy + 4 }, svg);
+      t.appendChild(document.createTextNode(l.se.name + ' '));
+      const v = document.createElementNS(NS, 'tspan'); v.setAttribute('class', 'v'); v.textContent = fmtV(l.v); t.appendChild(v);
+    });
+    // Capa de hover: cruz vertical, puntos y tooltip.
+    const xh = node('line', { class: 'xh', y1: m.t, y2: m.t + ph, visibility: 'hidden' }, svg);
+    const dots = SERIES.map((se) => node('circle', { class: 'mk ' + se.cls, r: 4.5, visibility: 'hidden' }, svg));
+    const hit = node('rect', { x: m.l, y: m.t, width: pw, height: ph, fill: 'transparent' }, svg);
+    const tip = document.getElementById('tip');
+    hit.addEventListener('mousemove', (e) => {
+      const r = svg.getBoundingClientRect();
+      const px = (e.clientX - r.left) * (W / r.width);
+      const s = ((px - m.l) / pw) * tMax;
+      let i = 0; DATA.forEach((p, j) => { if (Math.abs(p[0] - s) < Math.abs(DATA[i][0] - s)) i = j; });
+      const p = DATA[i], cx = x(p[0]);
+      xh.setAttribute('x1', cx); xh.setAttribute('x2', cx); xh.setAttribute('visibility', 'visible');
+      SERIES.forEach((se, k) => { dots[k].setAttribute('cx', cx); dots[k].setAttribute('cy', y(p[se.k])); dots[k].setAttribute('visibility', 'visible'); });
+      tip.innerHTML = '<div class="t-time">' + fmtT(p[0]) + '</div>' + SERIES.map((se) => '<div class="t-row"><span><i class="swatch ' + se.cls + '"></i>' + se.name + '</span><b>' + fmtV(p[se.k]) + '</b></div>').join('');
+      tip.style.display = 'block';
+      const left = (cx / W) * r.width;
+      tip.style.left = Math.min(left + 14, r.width - tip.offsetWidth - 4) + 'px';
+      tip.style.top = '8px';
+    });
+    hit.addEventListener('mouseleave', () => { xh.setAttribute('visibility', 'hidden'); dots.forEach((d) => d.setAttribute('visibility', 'hidden')); tip.style.display = 'none'; });
+  }
+  document.getElementById('legend').innerHTML = SERIES.map((se) => '<span class="lg"><i class="swatch ' + se.cls + '"></i>' + se.name + '</span>').join('') + '<span>· ' + DATA.length + ' muestras, 0–100 %</span>';
+  document.getElementById('chartTable').innerHTML = '<thead><tr><th>Hora</th><th>CPU</th><th>RAM</th><th>Disco</th></tr></thead><tbody>' +
+    DATA.map((p) => '<tr><td>' + fmtT(p[0]) + '</td><td>' + fmtV(p[1]) + '</td><td>' + fmtV(p[2]) + '</td><td>' + fmtV(p[3]) + '</td></tr>').join('') + '</tbody>';
+
+  // ------------------------------------------------------------ Safe Cleanup (análisis real de este equipo)
+  const CATS = [
+    { id: 'user_temp', title: 'Temporales del usuario', bytes: 386558710, n: 85, total: '369 MB', totalN: 108, checked: true, desc: 'Archivos temporales de programas e instaladores (%TEMP%). Los que usa un programa abierto se omiten.', more: ['Ubicaciones', 'Archivos más grandes (15 de 85)'] },
+    { id: 'win_temp', title: 'Temporales de Windows', bytes: 0, n: 0, total: '0 B', totalN: 0, admin: true, desc: 'C:\\Windows\\Temp: temporales de servicios e instaladores. Requiere administrador.', warn: 'Algunas carpetas requieren administrador y no se analizaron.', more: ['Ubicaciones'] },
+    { id: 'recycle', title: 'Papelera de reciclaje', bytes: 10374231819, n: 10, total: '9,7 GB', totalN: 12, desc: 'Solo los elementos que se enviaron a la Papelera hace más de 24 h (del usuario actual, todas las unidades fijas).', warn: 'Confírmalo con el cliente: la Papelera puede contener archivos que quiera recuperar.', more: ['Ubicaciones', 'Elementos de la Papelera (10)'] },
+    { id: 'do_cache', title: 'Caché de Delivery Optimization', bytes: 0, n: 0, total: '0 B', totalN: 0, admin: true, desc: 'Copias de actualizaciones que Windows comparte con otros equipos. Se vacía con el cmdlet oficial Delete-DeliveryOptimizationCache.', more: ['Ubicaciones'] },
+    { id: 'wer', title: 'Informes de errores (WER)', bytes: 0, n: 0, total: '0 B', totalN: 0, admin: true, desc: 'Informes de cierres de aplicaciones ya enviados o en cola. Las carpetas de sistema requieren administrador.', warn: 'Algunas carpetas requieren administrador y no se analizaron.', more: ['Ubicaciones'] },
+    { id: 'thumbs', title: 'Caché de miniaturas', bytes: 10500640, n: 15, total: '10 MB', totalN: 15, checked: true, desc: 'Windows la regenera al abrir carpetas con imágenes. Explorer bloquea los archivos que está usando: es normal que se omitan.', more: ['Ubicaciones', 'Archivos más grandes (15)'] }
+  ];
+  const fmtB = (b) => b >= 1073741824 ? (b / 1073741824).toLocaleString('es-ES', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' GB'
+    : b >= 1048576 ? Math.round(b / 1048576).toLocaleString('es-ES') + ' MB' : b > 0 ? Math.round(b / 1024) + ' KB' : '0 B';
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function drawCats() {
+    const box = document.getElementById('cats');
+    box.innerHTML = CATS.map((c) => {
+      const badge = c.admin ? '<span class="badge b-admin">REQUIRES_ADMIN</span>' : c.bytes ? '<span class="badge b-acc">' + fmtB(c.bytes) + '</span>' : '<span class="badge b-pass">PASS</span>';
+      return '<div class="card clean' + (c.checked ? ' sel' : '') + (c.admin ? ' off' : '') + '" data-id="' + c.id + '">' +
+        '<div class="c-head"><label><input type="checkbox"' + (c.checked ? ' checked' : '') + (c.admin ? ' disabled' : '') + '>' + esc(c.title) + '</label>' + badge + '</div>' +
+        '<div class="c-nums"><div><div class="big">' + fmtB(c.bytes) + '</div><div class="small">' + c.n + ' elemento(s) de más de 24 h</div></div>' +
+        '<div class="right small"><b>' + c.total + '</b>Total en la carpeta (' + c.totalN + ')</div></div>' +
+        '<div class="c-desc">' + esc(c.desc) + '</div>' + (c.warn ? '<div class="c-warn">' + esc(c.warn) + '</div>' : '') +
+        '<div class="c-more">' + c.more.map((t) => '<span>' + esc(t) + '</span>').join('') + '</div></div>';
+    }).join('');
+    updateEst();
+  }
+  function updateEst() {
+    const sel = CATS.filter((c) => c.checked);
+    const sum = sel.reduce((a, c) => a + c.bytes, 0);
+    document.getElementById('est').innerHTML = sel.length
+      ? 'Seleccionado: ' + sel.map((c) => esc(c.title)).join(', ') + '. Estimado: <b>' + fmtB(sum) + '</b>'
+      : 'Elige al menos una categoría.';
+    const btn = document.getElementById('runBtn');
+    btn.textContent = 'Limpiar ' + sel.length + ' categoría(s)';
+    btn.disabled = !sel.length;
+  }
+  document.getElementById('cats').addEventListener('change', (e) => {
+    const card = e.target.closest('.clean'); if (!card) return;
+    const c = CATS.find((x) => x.id === card.dataset.id); c.checked = e.target.checked;
+    card.classList.toggle('sel', c.checked); updateEst();
+  });
+  drawCats();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (state.screen === 'dash') drawChart(); }, 120); });
+  apply();
+})();
+</script>
+</body>
+</html>

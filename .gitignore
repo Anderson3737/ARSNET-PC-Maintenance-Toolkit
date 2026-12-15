@@ -1,0 +1,17 @@
+# Datos de clientes y de los equipos atendidos: nunca van al repositorio.
+data/
+toolkit/data/
+
+# Archivo que crea el instalador en la copia instalada.
+toolkit/install.json
+
+# Herramientas externas: cada técnico copia las suyas. Solo se versiona el catálogo.
+toolkit/tools/*
+!toolkit/tools/tools.json
+!toolkit/tools/LEEME-tools.md
+
+# Carpeta temporal del build.
+build/stage/
+
+# Configuración local de Claude.
+.claude/

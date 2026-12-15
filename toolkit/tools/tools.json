@@ -1,0 +1,75 @@
+{
+  "_comentario": "Catálogo de herramientas opcionales de terceros. ARSNET no las incluye ni las descarga: cópialas en esta carpeta desde la web oficial. Solo se abren las de esta lista, con firma digital válida (del editor indicado en 'signer') o con su SHA256 aprobado por el técnico. Las rutas de 'files' son relativas a tools\\ y usan '/'.",
+  "tools": [
+    {
+      "id": "autoruns",
+      "title": "Autoruns",
+      "vendor": "Microsoft Sysinternals",
+      "signer": "Microsoft Corporation",
+      "category": "Inicio y servicios",
+      "description": "Todo lo que arranca con Windows: Run keys, servicios, tareas, drivers, extensiones. Permite deshabilitar entradas (cambio manual: documéntalo).",
+      "url": "https://learn.microsoft.com/sysinternals/downloads/autoruns",
+      "files": ["Autoruns64.exe", "Autoruns.exe", "Autoruns/Autoruns64.exe", "Autoruns/Autoruns.exe", "SysinternalsSuite/Autoruns64.exe"]
+    },
+    {
+      "id": "procexp",
+      "title": "Process Explorer",
+      "vendor": "Microsoft Sysinternals",
+      "signer": "Microsoft Corporation",
+      "category": "Procesos",
+      "description": "Administrador de tareas avanzado: árbol de procesos, DLL, handles, firma y comprobación en VirusTotal (opcional, la decide el técnico).",
+      "url": "https://learn.microsoft.com/sysinternals/downloads/process-explorer",
+      "files": ["procexp64.exe", "procexp.exe", "ProcessExplorer/procexp64.exe", "ProcessExplorer/procexp.exe", "SysinternalsSuite/procexp64.exe"]
+    },
+    {
+      "id": "tcpview",
+      "title": "TCPView",
+      "vendor": "Microsoft Sysinternals",
+      "signer": "Microsoft Corporation",
+      "category": "Red",
+      "description": "Conexiones TCP/UDP abiertas por proceso, en tiempo real.",
+      "url": "https://learn.microsoft.com/sysinternals/downloads/tcpview",
+      "files": ["tcpview64.exe", "Tcpview.exe", "TCPView/tcpview64.exe", "TCPView/Tcpview.exe", "SysinternalsSuite/tcpview64.exe"]
+    },
+    {
+      "id": "crystaldiskinfo",
+      "title": "CrystalDiskInfo",
+      "vendor": "Crystal Dew World",
+      "signer": null,
+      "category": "Discos",
+      "description": "Salud SMART de discos HDD, SSD y NVMe: temperatura, horas de uso, sectores reasignados y desgaste. Usa la edición portable (ZIP).",
+      "url": "https://crystalmark.info/en/software/crystaldiskinfo/",
+      "files": ["CrystalDiskInfo/DiskInfo64.exe", "CrystalDiskInfo/DiskInfo32.exe", "DiskInfo64.exe"]
+    },
+    {
+      "id": "hwinfo",
+      "title": "HWiNFO",
+      "vendor": "REALiX",
+      "signer": null,
+      "category": "Hardware y sensores",
+      "description": "Inventario de hardware y sensores (temperaturas, voltajes, ventiladores). Usa la edición portable.",
+      "url": "https://www.hwinfo.com/download/",
+      "files": ["HWiNFO/HWiNFO64.exe", "HWiNFO64.exe", "HWiNFO/HWiNFO32.exe"]
+    },
+    {
+      "id": "lhm",
+      "title": "LibreHardwareMonitor",
+      "vendor": "LibreHardwareMonitor (código abierto)",
+      "signer": null,
+      "category": "Hardware y sensores",
+      "description": "Temperaturas, cargas y ventiladores. Mientras está abierto, ARSNET lee sus sensores en Diagnóstico > Temperaturas. Usa una versión actual: las antiguas usan el driver WinRing0, que Microsoft Defender marca como vulnerable.",
+      "url": "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/releases",
+      "files": ["LibreHardwareMonitor/LibreHardwareMonitor.exe", "LibreHardwareMonitor.exe"]
+    },
+    {
+      "id": "bluescreenview",
+      "title": "BlueScreenView",
+      "vendor": "NirSoft",
+      "signer": null,
+      "category": "Pantallas azules",
+      "description": "Lee los minidumps de C:\\Windows\\Minidump y muestra el driver implicado en cada pantalla azul (orientativo).",
+      "url": "https://www.nirsoft.net/utils/blue_screen_view.html",
+      "files": ["BlueScreenView/BlueScreenView.exe", "BlueScreenView.exe"]
+    }
+  ]
+}
